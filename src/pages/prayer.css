@@ -1,0 +1,33 @@
+.mercy-scene {
+  display:grid;
+  align-items:center;
+  min-height:56.28vw;
+  background:linear-gradient(transparent 90%,#0f0f10),url(/mercy.png) center/100% 100% no-repeat;
+}
+.mercy-scene blockquote {
+  text-align:center;
+  text-wrap:balance;
+  color:#371610;
+  font-size:2.12vw;
+  font-weight:700;
+  line-height:1.22;
+  width:34%;
+  margin:0 0 4vw 39%;
+  text-shadow:0 1px 5px #fff3cb,0 0 15px #ffe7b0;
+}
+.mercy-scene strong,.mercy-scene em {
+  display:block;
+  font-size:1.65em;
+  line-height:1.25;
+  color:#691e16;
+  font-style:italic;
+  font-weight:700;
+}
+@media(max-width:800px){
+ .mercy-scene {
+   background-image:linear-gradient(transparent 91%,#0f0f10),url(/mercy-mobile.png);
+   min-height:177.7vw;
+   padding:57vw 0 30vw;
+ }
+ .mercy-scene blockquote {width:82%;margin:auto;font-size:5.45vw}
+}
