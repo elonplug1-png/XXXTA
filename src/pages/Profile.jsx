@@ -115,7 +115,7 @@ export default function Profile() {
             </Link>
           )}
           <Link to="/app/settings" className="block text-center py-3 rounded-2xl glass-dark hover:border-white/30" data-testid="profile-settings-link">Settings</Link>
-          <button onClick={() => { logout(); window.location.href = "/"; }} className="text-white/50 hover:text-white inline-flex items-center justify-center gap-2 py-3" data-testid="profile-logout-btn">
+          <button onClick={logout} className="text-white/50 hover:text-white inline-flex items-center justify-center gap-2 py-3" data-testid="profile-logout-btn">
             <LogOut className="w-4 h-4" /> Sign out
           </button>
         </div>

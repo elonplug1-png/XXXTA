@@ -40,7 +40,7 @@ export default function Onboarding() {
     { title: "Your walk", key: "faith" },
     { title: "What you love", key: "interests" },
     { title: "Your story", key: "bio" },
-    { title: "Your photo", key: "photo" },
+    { title: "Your photo (optional, preview only)", key: "photo" },
   ];
 
   const canNext = () => {
@@ -48,7 +48,7 @@ export default function Onboarding() {
     if (step === 1) return data.denomination && data.relationship_goal && data.faith_depth;
     if (step === 2) return data.interests.length >= 3;
     if (step === 3) return data.bio.length >= 20;
-    if (step === 4) return data.photo_url.length > 10;
+    
     return true;
   };
 

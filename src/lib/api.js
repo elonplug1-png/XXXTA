@@ -1,24 +1,4 @@
-import axios from "axios";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-export const API = `${BACKEND_URL}/api`;
-
-export const api = axios.create({ baseURL: API });
-
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("xxxta_token");
-  if (token) config.headers.Authorization = `Bearer ${token}`;
-  return config;
-});
-
-api.interceptors.response.use(
-  (r) => r,
-  (err) => {
-    if (err?.response?.status === 401) {
-      localStorage.removeItem("xxxta_token");
-    }
-    return Promise.reject(err);
-  }
-);
-import { preview } from "./preview";
-api.defaults.adapter = preview;
+import axios from 'axios'
+import {preview} from './preview'
+export const API = '/api'
+export const api = axios.create({baseURL:API,adapter:preview})

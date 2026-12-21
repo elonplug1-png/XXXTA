@@ -23,10 +23,16 @@ export default function AuthPage() {
       let user;
       if (mode === "signup") user = await signup(email, password, name);
       else user = await login(email, password);
+      if (!user) {
+        setPassword("")
+        setMode("login")
+        toast.success("Check your email to confirm your account before signing in.", {duration:10000})
+        return
+      }
       toast.success(mode === "signup" ? "Welcome to XXXTA 🙏" : "Welcome back");
       navigate(user.onboarded ? "/app/discover" : "/onboarding");
     } catch (err) {
-      toast.error(err?.response?.data?.detail || "Something went wrong");
+      toast.error(err.message || "Something went wrong");
     } finally {
       setBusy(false);
     }

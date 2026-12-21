@@ -29,16 +29,35 @@ const VALUES = [
 export default function Landing() {
   return (
     <div className="min-h-screen bg-[#0F0F10] text-white overflow-x-hidden" data-testid="landing-page">
-      <nav className="fixed top-0 inset-x-0 z-50 px-6 md:px-12 py-5 flex items-center justify-between glass-dark">
+      <nav className="sticky top-0 inset-x-0 z-50 px-6 md:px-12 py-5 flex items-center justify-between glass-dark">
         <Link to="/" data-testid="nav-home"><Wordmark /></Link>
         <div className="flex items-center gap-3">
-          <Link to="/auth" className="hidden md:inline text-sm text-white/70 hover:text-white px-4 py-2" data-testid="nav-signin">Sign in</Link>
+          <Link to="/auth" className="text-sm text-white/70 hover:text-white px-4 py-2" data-testid="nav-signin">Sign in</Link>
           <Link to="/auth?mode=signup" className="text-sm font-medium bg-white text-[#0F0F10] px-5 py-2.5 rounded-full hover:bg-[#F7EAEA] transition" data-testid="nav-getstarted">
             Join free
           </Link>
         </div>
       </nav>
 
+      <section id="prayer" aria-label="The Sinner's Prayer" data-testid="sinners-prayer-section">
+        <div className="mercy-scene">
+          <blockquote className="font-serif-x" data-testid="prayer-text">
+            <strong>Dear Jesus,</strong>
+            I repent of my sins and surrender my life. I've turned around. I believe that in my heart and make confession with my mouth, that Jesus is my Savior and Lord. I receive eternal life, in Jesus name, <em>Amen.</em>
+          </blockquote>
+        </div>
+        <div className="text-center px-6 pb-12">
+          <div className="mt-14 flex items-center justify-center gap-3">
+            <span className="h-px w-12 bg-[#D4AF37]/40" />
+            <span className="text-xs uppercase tracking-[0.4em] text-[#D4AF37]/80">Welcome home</span>
+            <span className="h-px w-12 bg-[#D4AF37]/40" />
+          </div>
+
+          <p className="mt-8 text-sm md:text-base text-white/55 max-w-xl mx-auto leading-relaxed">
+            If you prayed these words for the first time, your story is just beginning. Every heart is welcome here — wherever you are on the journey.
+          </p>
+        </div>
+      </section>
       <section className="relative min-h-screen flex items-end pb-24 pt-32 px-6 md:px-12 grain">
         <img src={HERO_BG} alt="" className="absolute inset-0 w-full h-full object-cover object-center opacity-70" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0F0F10] via-[#0F0F10]/70 to-transparent" />
@@ -79,25 +98,7 @@ export default function Landing() {
           </div>
         </motion.div>
       </section>
-      <section id="prayer" aria-label="The Sinner's Prayer" data-testid="sinners-prayer-section">
-        <div className="mercy-scene">
-          <blockquote className="font-serif-x" data-testid="prayer-text">
-            <strong>Dear Jesus,</strong>
-            I repent of my sins and surrender my life. I've turned around. I believe that in my heart and make confession with my mouth, that Jesus is my Savior and Lord. I receive eternal life, in Jesus name, <em>Amen.</em>
-          </blockquote>
-        </div>
-        <div className="text-center px-6 pb-12">
-          <div className="mt-14 flex items-center justify-center gap-3">
-            <span className="h-px w-12 bg-[#D4AF37]/40" />
-            <span className="text-xs uppercase tracking-[0.4em] text-[#D4AF37]/80">Welcome home</span>
-            <span className="h-px w-12 bg-[#D4AF37]/40" />
-          </div>
 
-          <p className="mt-8 text-sm md:text-base text-white/55 max-w-xl mx-auto leading-relaxed">
-            If you prayed these words for the first time, your story is just beginning. Every heart is welcome here — wherever you are on the journey.
-          </p>
-        </div>
-      </section>
 
       {/* Mission */}
       <section className="relative py-32 px-6 md:px-12 bg-gradient-to-b from-[#0F0F10] to-[#15101A] grain">

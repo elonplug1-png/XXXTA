@@ -30,7 +30,7 @@ export default function Settings() {
           </button>
         ))}
 
-        <button onClick={() => { logout(); window.location.href = "/"; }} className="w-full text-left flex items-center gap-4 p-5 glass-dark rounded-2xl hover:border-[#8B1E2D]/40 text-[#C95B6B]" data-testid="settings-logout-btn">
+        <button onClick={logout} className="w-full text-left flex items-center gap-4 p-5 glass-dark rounded-2xl hover:border-[#8B1E2D]/40 text-[#C95B6B]" data-testid="settings-logout-btn">
           <div className="w-11 h-11 rounded-full bg-[#8B1E2D]/15 flex items-center justify-center">
             <LogOut className="w-5 h-5" />
           </div>
