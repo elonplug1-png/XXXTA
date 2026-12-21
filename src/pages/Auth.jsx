@@ -50,9 +50,10 @@ export default function AuthPage() {
           if (welcome === "confirm") setMode("login")
           else navigate("/onboarding", {replace:true})
         }} />}
+      {mode === "signup" && <link rel="preload" as="image" href="/welcome.webp" fetchPriority="low" />}
       {/* Side image */}
       <div className="hidden md:block md:w-1/2 relative grain overflow-hidden">
-        <img src="/image1.png" className="absolute inset-0 w-full h-full object-cover" alt="" />
+        <picture><source media="(min-width:768px)" srcSet="/signin.webp" /><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" className="absolute inset-0 w-full h-full object-cover" alt="" /></picture>
         <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F10]/70 to-[#8B1E2D]/40" />
         <div className="absolute bottom-12 left-12 right-12">
           <p className="font-serif-x text-3xl italic text-white/95 leading-snug">"The best chapter of your life can begin on any ordinary day."</p>

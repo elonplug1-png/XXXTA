@@ -1,4 +1,4 @@
-const LOGO_URL = "/image0.png";
+const LOGO_URL = "/logo.webp";
 
 export function LogoMark({ size = 36, className = "" }) {
   return (

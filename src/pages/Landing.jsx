@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Heart, Sparkles, Shield, Sunrise, ArrowRight, Users, Star, Quote } from "lucide-react";
 import { Wordmark } from "@/components/Logo";
 
-const HERO_BG = "/image2.png";
+const HERO_BG = "/chapter.webp";
 
 const PROFILES = [
   { name: "Sarah, 24", img: "/image3.jpg" },
@@ -59,7 +59,7 @@ export default function Landing() {
         </div>
       </section>
       <section className="relative min-h-screen flex items-end pb-24 pt-32 px-6 md:px-12 grain">
-        <img src={HERO_BG} alt="" className="absolute inset-0 w-full h-full object-cover object-center opacity-70" />
+        <img loading="lazy" fetchPriority="low" src={HERO_BG} alt="" className="absolute inset-0 w-full h-full object-cover object-center opacity-70" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0F0F10] via-[#0F0F10]/70 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F10] via-[#0F0F10]/40 to-[#0F0F10]/20" />
         <div className="relative z-10 max-w-6xl">
@@ -88,7 +88,7 @@ export default function Landing() {
 
         <motion.div initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, duration: 1 }} className="hidden lg:block absolute right-12 bottom-24 z-10">
           <div className="relative w-72 h-96 rounded-3xl overflow-hidden glow-crimson animate-floaty">
-            <img src={PROFILES[0].img} alt="" className="w-full h-full object-cover" />
+            <img loading="lazy" fetchPriority="low" src={PROFILES[0].img} alt="" className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
             <div className="absolute bottom-6 left-6 right-6">
               <div className="text-xs uppercase tracking-[0.25em] text-[#D4AF37] mb-2">Nashville · new beginning</div>
@@ -149,7 +149,7 @@ export default function Landing() {
         <div className="flex gap-6 animate-marquee">
           {[...PROFILES, ...PROFILES, ...PROFILES, ...PROFILES].map((p, i) => (
             <div key={i} className="relative flex-shrink-0 w-56 h-72 rounded-2xl overflow-hidden">
-              <img src={p.img} alt={p.name} className="w-full h-full object-cover" />
+              <img loading="lazy" fetchPriority="low" src={p.img} alt={p.name} className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent" />
               <div className="absolute bottom-4 left-4 font-serif-x text-xl">{p.name}</div>
             </div>

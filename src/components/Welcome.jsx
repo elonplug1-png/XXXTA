@@ -13,7 +13,7 @@ export default function Welcome({confirmEmail, name, onContinue}) {
   return (
     <dialog ref={modal} className="welcome" aria-labelledby="welcome-title"
       aria-describedby="welcome-copy" onCancel={e => {e.preventDefault(); onContinue()}}>
-      <img src="/mercy.png" alt="Jesus extending his arms to a woman in prayer" />
+      <img src="/welcome.webp" alt="Jesus extending his arms to a woman in prayer" />
       <div className="welcome-body">
         <span className="welcome-seal"><Icon size={24} aria-hidden="true" /></span>
         <p className="welcome-brand">XXXTA</p>
