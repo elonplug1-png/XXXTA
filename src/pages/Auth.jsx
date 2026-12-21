@@ -1,3 +1,4 @@
+import {localOnly} from '@/lib/supabase'
 import { useState } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -67,6 +68,7 @@ export default function AuthPage() {
               {mode === "signup" ? "Create your free account in 30 seconds." : "Pick up where you left off."}
             </p>
             <form onSubmit={submit} className="space-y-4">
+              {localOnly && <p className="text-sm text-white/70">Local preview · Accounts stay in this browser. Use test details and a unique password.</p>}
               {mode === "signup" && (
                 <div className="relative">
                   <UserIcon className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-white/40" />
@@ -95,3 +97,4 @@ export default function AuthPage() {
     </div>
   );
 }
+
