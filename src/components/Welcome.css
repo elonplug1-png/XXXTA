@@ -1,0 +1,21 @@
+.welcome {
+  margin:auto; width:min(420px,92vw); max-height:92dvh; padding:0;
+  border:1px solid #dab45155; border-radius:26px;
+  background:#191415; color:#fff9ed; text-align:center;
+  box-shadow:0 30px 90px #0009; overflow:auto; overflow-wrap:anywhere;
+}
+.welcome::backdrop {background:#080507bd; backdrop-filter:blur(7px)}
+.welcome img {width:100%; aspect-ratio:16/9; object-fit:cover; object-position:top}
+.welcome-body {padding:0 7% 28px}
+.welcome-seal {display:grid;place-items:center;width:52px;height:52px;margin:-26px auto 12px;
+  position:relative;border:4px solid #191415;background:#efd180;color:#291907;border-radius:50%}
+.welcome-brand {font-size:11px;letter-spacing:.38em;color:#efd180}
+.welcome h2 {font-size:clamp(30px,8vw,40px);font-weight:600;line-height:1.06;margin:12px auto;text-wrap:balance}
+#welcome-copy {font-size:16px;line-height:1.5;color:#ebdfd6;text-wrap:pretty}
+.welcome button {margin-top:22px;width:100%;border-radius:32px;padding:14px;color:#231707;
+  font-weight:600;background:linear-gradient(115deg,#f4d687,#d4af37)}
+.welcome button:focus-visible {outline:2px solid white;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+  .welcome[open]{animation:welcome-in .36s ease-out}
+  @keyframes welcome-in {from{opacity:0;transform:translateY(16px) scale(.97)}}
+}

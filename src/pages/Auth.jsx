@@ -1,3 +1,4 @@
+import Welcome from '@/components/Welcome'
 import {localOnly} from '@/lib/supabase'
 import { useState } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
@@ -13,24 +14,26 @@ export default function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
+  const [welcome, setWelcome] = useState(null)
   const [busy, setBusy] = useState(false);
   const { login, signup } = useAuth();
   const navigate = useNavigate();
 
   const submit = async (e) => {
     e.preventDefault();
+    if (busy || welcome) return
+    if (mode === "signup" && name.trim().length < 2) return toast.error("Please enter your first name.")
     setBusy(true);
     try {
       let user;
       if (mode === "signup") user = await signup(email, password, name);
       else user = await login(email, password);
-      if (!user) {
+      if (mode === "signup") {
         setPassword("")
-        setMode("login")
-        toast.success("Check your email to confirm your account before signing in.", {duration:10000})
+        setWelcome(user ? "created" : "confirm")
         return
       }
-      toast.success(mode === "signup" ? "Welcome to XXXTA 🙏" : "Welcome back");
+      toast.success("Welcome back")
       navigate(user.onboarded ? "/app/discover" : "/onboarding");
     } catch (err) {
       toast.error(err.message || "Something went wrong");
@@ -41,6 +44,12 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-[#0F0F10] text-white">
+      {welcome && <Welcome name={name.trim()} confirmEmail={welcome === "confirm"}
+        onContinue={() => {
+          setWelcome(null)
+          if (welcome === "confirm") setMode("login")
+          else navigate("/onboarding", {replace:true})
+        }} />}
       {/* Side image */}
       <div className="hidden md:block md:w-1/2 relative grain overflow-hidden">
         <img src="/image1.png" className="absolute inset-0 w-full h-full object-cover" alt="" />
@@ -97,4 +106,5 @@ export default function AuthPage() {
     </div>
   );
 }
+
 
