@@ -1,7 +1,7 @@
 import {saveProfile} from './supabase'
 const people = ['Sarah','David','Chloe'].map((name,i)=>({
   id:String(i+1),name,age:[24,27,26][i],photo_url:'/image'+(3+i)+'.jpg',
-  city:'Lagos',denomination:'Baptist',faith_depth:'growing',interests:['Music','Travel'],favorite_scripture:'1 Corinthians 13:4'
+  city:['New York, NY, USA','Austin, TX, USA','Los Angeles, CA, USA'][i],denomination:'Baptist',faith_depth:'growing',interests:['Music','Travel'],favorite_scripture:'1 Corinthians 13:4'
 }))
 export async function preview(config) {
   const data = typeof config.data==='string' ? JSON.parse(config.data) : config.data
